@@ -1,32 +1,33 @@
 ---
 title: "Average Marginal Effects in a 2-Arm Parallel Randomized Controlled Trial with Heterogeneity of Effects by Strata"
-author: Wade K. Copeland
-# date: "`r format(Sys.time(), '%d %B, %Y')`"
-date: "02 August, 2019"
-header-includes:
-  - \usepackage{graphicx}
-  - \usepackage{booktabs}
-  - \usepackage{mathrsfs}
-  - \usepackage{pdflscape}
-  - \newcommand{\blandscape}{\begin{landscape}}
-  - \newcommand{\elandscape}{\end{landscape}}
-  - \usepackage{caption}
-  - \captionsetup{width=7in}
-  - \usepackage{color, soul, amsmath}
-  - \usepackage{pdfpages}
-  - \usepackage{xcolor}
-  - \usepackage{longtable}
-  - \usepackage{tikz}
-  - \usetikzlibrary{calc, shapes, positioning}
-  - \tikzset{mynode/.style={draw,text width=1in,align=center}}
-  - \usepackage{amsthm}
-  - \usepackage[utf8]{inputenc}
-  - \usepackage[english]{babel}
-output: 
-  beamer_presentation:
+author: "Wade K. Copeland"
+date: last-modified
+date-format: "MMMM DD, YYYY"
+format: 
+  beamer:
     theme: "Madrid"
-    slide_level: 2
-    toc: TRUE
+    slide-level: 2
+    toc: true
+include-in-header:
+  - text: |
+      \usepackage{graphicx}
+      \usepackage{booktabs}
+      \usepackage{mathrsfs}
+      \usepackage{pdflscape}
+      \newcommand{\blandscape}{\begin{landscape}}
+      \newcommand{\elandscape}{\end{landscape}}
+      \usepackage{caption}
+      \captionsetup{width=7in}
+      \usepackage{color, soul, amsmath}
+      \usepackage{pdfpages}
+      \usepackage{xcolor}
+      \usepackage{longtable}
+      \usepackage{tikz}
+      \usetikzlibrary{calc, shapes, positioning}
+      \tikzset{mynode/.style={draw,text width=1in,align=center}}
+      \usepackage{amsthm}
+      \usepackage[utf8]{inputenc}
+      \usepackage[english]{babel}
 ---
 
 # Introduction
@@ -76,7 +77,7 @@ A 2-arm parallel randomized controlled trial (RCT) is a study design where subje
 
 ## Randomization and Causal Effect Estimation
 
-Much of the virtue attributed to the RCT class of experimental designs comes from the process of randomizing participants into either treatment or control groups. 
+Much of the virtue attributed to the RCT class of experimental designs comes from the process of randomizing participants into either treatment or control groups.
 
 Under ideal circumstances, the randomization allows us to estimate causal effects because unmeasured confounders are balanced across the conditions.  This is equivalent to saying that we could have switched subjects from either condition at the start of the study and still ended up with the same results (a property called \textit{exchangeability}\textsuperscript{1}) \cite{hernan2006estimating}.
 
@@ -108,7 +109,7 @@ E[y_i| c_i, s_i] = \beta_{0} + \beta_{1}c_i + \beta_{2}s_i + \beta_{3}c_is_i
 
 ## Marginal Treatment Effect
 
-To continue we need to calculate the expected marginal treatment effect for the $i^{th}$ observation.
+To continue we need to calculate the expected marginal treatment effect for the $i^{th}$ observation. 
 
 The effect of the treatment condition is $E[y_i|c_i = 1, s_i] = \beta_{0} + \beta_{1}1 + \beta_{2}s_i + \beta_{3}1s_i = \beta_{0} + \beta_1 + \beta_{2}s_i + \beta_{3}s_i$
 
@@ -116,7 +117,7 @@ The effect of the control condition is $E[y_i|c_i = 0, s_i] = \beta_{0} + \beta_
 
 Therefore the expected marginal treatment effects\textsuperscript{2} are the first discrete difference, $E[y_i|c_i = 1, s_i] - E[y_i|c_i = 0, s_i] = \beta_{0} + \beta_1 + \beta_{2}s_i + \beta_{3}s_i - (\beta_{0} + \beta_{2}s_i) = \beta_1 + \beta_{3}s_i$
 
-\footnotetext[2]{An important subtlety here is that the marginal treatment effect is calculated for each observation.  Let $E[y_{i_{c_i = 0}}|s_{i}]$ be the counterfactual outcome for each observation under the control condition and let $E[y_{i_{c_i = 1}}|s_{i}]$ be the counterfactual outcome for each observation under the treatment condition.  Under exchangeability, we can show that $E[y_{i_{c_i}}|s_{i}] = E[y_i|c_i, s_{i}]$ for all $c_i \in \{0, 1\}$\cite{hernan2004definition}.}
+\footnotetext[2]{\scriptsize An important subtlety here is that the marginal treatment effect is calculated for each observation.  Let $E[y_{i_{c_i = 0}}|s_{i}]$ be the counterfactual outcome for each observation under the control condition and let $E[y_{i_{c_i = 1}}|s_{i}]$ be the counterfactual outcome for each observation under the treatment condition.  Under exchangeability, we can show that $E[y_{i_{c_i}}|s_{i}] = E[y_i|c_i, s_{i}]$ for all $c_i \in \{0, 1\}$\cite{hernan2004definition}.}
 
 # Average Marginal Treatment Effect Estimation
 
