@@ -3,6 +3,7 @@ title: "Average Marginal Effects in a 2-Arm Parallel Randomized Controlled Trial
 author: "Wade K. Copeland"
 date: last-modified
 date-format: "MMMM DD, YYYY"
+output-file: two_arm_parallel_.pdf
 format: 
   beamer:
     theme: "Madrid"
