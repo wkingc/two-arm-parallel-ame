@@ -1,0 +1,13 @@
+{
+  "name": "Two-arm parallel AME",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "ubuntu",
+  "customizations": {
+    "vscode": {
+      "settings": { "r.libPaths": ["/home/ubuntu/r-editor"] },
+      "extensions": ["openai.chatgpt", "quarto.quarto", "REditorSupport.r"]
+    }
+  },
+  "postCreateCommand": "MAKEFLAGS=-j2 Rscript --vanilla -e 'source(\"renv/activate.R\"); renv::restore(prompt = FALSE)'",
+  "waitFor": "postCreateCommand"
+}

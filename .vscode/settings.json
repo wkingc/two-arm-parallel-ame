@@ -1,0 +1,6 @@
+{
+  "r.libPaths": [
+    "/opt/homebrew/lib/R/4.6/site-library",
+    "/home/ubuntu/r-editor"
+  ]
+}
