@@ -219,9 +219,13 @@ The coefficients show that the estimation is reasonably close to the truth.
 ```{r normalEstimates, eval = TRUE, echo = TRUE, results = TRUE, warning = FALSE, message = FALSE}
 fit <- lm(Y ~ C + S + C*S, data = d)
 coef(fit)
+beta_hat_1 <- coef(fit)[["C"]]
+beta_hat_3 <- coef(fit)[["C:S"]]
+S <- model.matrix(fit)[, "S"]
+ame_hat <- beta_hat_1 + beta_hat_3 * mean(S)
 ```
 
-The estimated marginal treatment effect at site 1 is  $\hat{\beta}_1 + \hat{\beta}_30 = `r round(coef(fit)[1], 2)`$.  The estimated marginal treatment effect at site 2 is $\hat{\beta}_1 + \hat{\beta}_3 = `r round(coef(fit)[1], 2)` +  `r round(coef(fit)[4], 2)` = `r round(coef(fit)[1] + coef(fit)[4], 2)`$.  Finally, $\widehat{AME} = \hat{\beta_1} + \hat{\beta}_3\bar{S} = `r round(coef(fit)[1], 2)` + `r round(coef(fit)[4])`(`r round(mean(S), 2)`) = `r round(coef(fit)[1] + coef(fit)[4]*mean(S), 2)`$.
+The estimated marginal treatment effect is $\hat{\beta}_1 = `r round(beta_hat_1, 2)`$ at site 1 and $\hat{\beta}_1 + \hat{\beta}_3 = `r round(beta_hat_1 + beta_hat_3, 2)`$ at site 2. Averaging over the observed sites gives $\widehat{AME} = \hat{\beta}_1 + \hat{\beta}_3\bar{S} = `r round(ame_hat, 2)`$.
 
 # Standard Error of the Average Marginal Treatment Effect
 
@@ -455,13 +459,9 @@ meGrad
 
 ## Standard Error of the Average Marginal Effect -- Example
 
-Let $C = \begin{bmatrix} c_1 & c_2 & \dots c_n  \end{bmatrix}^T$.  The values we need to evaluate the gradient at are set below and then evaluated and stored in the object \textit{J\_me}.
+Let $C = \begin{bmatrix} c_1 & c_2 & \dots c_n  \end{bmatrix}^T$.  We evaluate the gradient at the fitted coefficients and observed site indicators from the estimation example and store it in \textit{J\_me}.
 
 ```{r normalJME, eval = TRUE, echo = TRUE, results = TRUE, warning = FALSE, message = FALSE}
-beta_hat_1 = coef(fit)["C"]
-beta_hat_3 = coef(fit)["C:S"]
-S = model.matrix(fit)[, "S"]
-
 J_me <- attr(eval(meGrad), "gradient")
 J_me[1:3, ]
 ```
@@ -509,20 +509,18 @@ To show statistical inference in application we continue where we left off.
 The p-value is calculated below and shows that we can reject the null hypothesis of no average marginal treatment effect with gusto!
 
 ```{r normalAMEpval, eval = TRUE, echo = TRUE, results = TRUE, warning = FALSE, message = FALSE}
-z <- (coef(fit)[1] + coef(fit)[4]*mean(d$S))/ame_se
+z <- ame_hat / ame_se
 p <- 2*pnorm(abs(z), lower.tail = FALSE)
 p
 ```
 
 ## Statistical Inference -- Example
 
-The lower and upper $95\%$ confidence limits are calculated below.  The results show that there is good evidence that the population AME lies between the bounds `r round((coef(fit)[1] + coef(fit)[4]*mean(d$S)) - 1.96*ame_se, 2)` and `r round((coef(fit)[1] + coef(fit)[4]*mean(d$S)) + 1.96*ame_se, 2)`\textsuperscript{6}.
+We calculate the $95\%$ confidence interval for the population AME using the estimated AME and its standard error\textsuperscript{6}.
 
 ```{r normalAMEci, eval = TRUE, echo = TRUE, results = TRUE, warning = FALSE, message = FALSE}
-ci_lb <- (coef(fit)[1] + coef(fit)[4]*mean(d$S)) - 
-  1.96*ame_se
-ci_ub <- (coef(fit)[1] + coef(fit)[4]*mean(d$S)) + 
-  1.96*ame_se
+ci_lb <- ame_hat - 1.96 * ame_se
+ci_ub <- ame_hat + 1.96 * ame_se
 
 paste("[", round(ci_lb, 2), ", ", round(ci_ub, 2), "]", 
       sep = "")
