@@ -26,4 +26,4 @@ USER ubuntu
 ENV RENV_PATHS_LIBRARY=/home/ubuntu/renv-library
 
 # Keep editor dependencies separate from the project's renv library.
-RUN Rscript --vanilla -e 'lib <- "/home/ubuntu/r-editor"; dir.create(lib); .libPaths(lib); install.packages("languageserver", lib = lib, repos = "https://cloud.r-project.org", Ncpus = 2); loadNamespace("languageserver")'
+RUN Rscript --vanilla -e 'lib <- "/home/ubuntu/r-editor"; dir.create(lib); .libPaths(lib); install.packages("languageserver", lib = lib, repos = "https://cran.r-project.org", Ncpus = 2); loadNamespace("languageserver")'
